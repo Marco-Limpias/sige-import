@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoja de costo de importación - SIGE</title>
+<style>
+:root{--bg:#f5f3fb;--card:#fff;--tx:#1f1740;--mu:#6a6485;--bd:#dcd7ee;--ac:#6d4ce5;--hi:#efeafd;--ok:#0b6b58;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15102e;--card:#1f1740;--tx:#efecfa;--mu:#a79fc9;--bd:#3a3063;--ac:#9b84f5;--hi:#2a2058;--ok:#5fd0b5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15102e;--card:#1f1740;--tx:#efecfa;--mu:#a79fc9;--bd:#3a3063;--ac:#9b84f5;--hi:#2a2058;--ok:#5fd0b5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 10px}
+p.sub{margin:0 0 14px;color:var(--mu)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--mu)}
+input,select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:7px 8px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th{font-size:12px;font-weight:600;color:var(--mu);text-align:left;padding:4px 6px;white-space:nowrap}
+td{padding:3px 4px}
+td input,td select{min-width:70px}
+td:first-child input{min-width:140px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bar button{width:auto;cursor:pointer;padding:7px 12px}
+.pri{background:var(--ac);color:var(--card);border-color:var(--ac)}
+.x{width:auto;padding:5px 9px;cursor:pointer;color:var(--mu)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.k div{background:var(--hi);border-radius:8px;padding:10px}
+.k b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.k span{font-size:12px;color:var(--mu)}
+#res td,#res th{text-align:right;white-space:nowrap;padding:6px 8px;font-variant-numeric:tabular-nums}
+#res td:first-child,#res th:first-child{text-align:left}
+#res tbody tr{border-top:1px solid var(--bd)}
+#res tfoot td{font-weight:700;border-top:2px solid var(--ac)}
+.hl{color:var(--ok);font-weight:700}
+.warn{color:#b3261e;font-size:13px;margin:8px 0 0}
+@media (prefers-color-scheme:dark){.warn{color:#ff9a90}}
+.hd{display:flex;align-items:center;gap:14px;padding:16px;border-radius:12px;background:#1f1740;color:#fff;margin-bottom:14px}
+.hd img{height:64px;width:auto;max-width:55%}
+.hd h1{margin:0;color:#fff}
+.bn{font-weight:700;font-size:14px;opacity:.92}
+.pr{display:none}
+#pin{position:fixed;inset:0;z-index:100;background:#1f1740;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}#pin[hidden]{display:none}
+[hidden]{display:none!important}
+#pin .lc{background:#2a2058;border:1px solid #3d3180;color:#efecfa;text-align:center;max-width:380px;padding:26px 22px}
+#pin .lc img{display:block;margin:0 auto 14px;height:60px;background:none;padding:0}
+#pin h2{margin:0 0 6px;font-size:20px;color:#fff}
+#pin .sub{color:#b9b0e6;font-size:14px;margin:0 0 14px}#pin .warn{color:#ff9a90;font-size:14px;margin:0 0 14px}
+#pin label{color:#b9b0e6;text-align:left;margin:0}
+#pin .pw{display:flex;gap:6px;margin-top:6px}#pin .pw input{flex:1;min-width:0;background:#1f1740;color:#fff;border:1px solid #4a3d96;font-size:22px;text-align:center;letter-spacing:.2em;padding:12px}
+#pin .pw button{width:auto;background:#1f1740;color:#fff;border:1px solid #4a3d96;padding:0 12px;cursor:pointer}
+#pin .hint{font-size:12px;color:#9a91c9;margin:6px 0 14px;min-height:16px}
+#pin .bar{display:block;margin:0 0 8px}#pin .bar button{width:100%;padding:12px;font-weight:600;cursor:pointer;border-radius:8px}
+#pin .pri{background:#6d4ce5;color:#fff;border-color:#6d4ce5}#pin .pri:disabled{opacity:.5;cursor:default}
+#pin #pinc{background:transparent;color:#d8d2f5;border:1px solid #4a3d96}#pin a{color:#b9b0e6}
+.seg{display:flex;gap:6px;margin:0 0 14px}.seg button{flex:1;padding:9px;border-radius:8px;border:1px solid #4a3d96;background:#1f1740;color:#d8d2f5;cursor:pointer}.seg button.on{background:#6d4ce5;border-color:#6d4ce5;color:#fff}
+#lk2{margin-left:auto;width:auto;cursor:pointer;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);padding:8px 12px;white-space:nowrap}
+#cf{position:fixed;inset:0;z-index:98;background:rgba(15,10,40,.55);display:flex;align-items:center;justify-content:center;padding:20px}#cf[hidden]{display:none}.cfb{background:var(--card);border-radius:12px;padding:18px;max-width:380px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.35)}.cfb p{margin:0 0 14px}
+#hy td,#hy th{white-space:nowrap}#hy .cur td:nth-child(2){font-weight:700}.x:hover{color:var(--ac)}
+#lic{position:fixed;inset:0;z-index:99;background:#140e2e;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}#lic[hidden]{display:none}
+.lc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;max-width:440px;width:100%}.lc img{height:56px;background:#1f1740;border-radius:8px;padding:6px;display:block;margin-bottom:10px}
+textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:7px 8px;width:100%}
+.ft{text-align:center;color:var(--mu);font-size:13px;padding:16px 0 6px}.ft b{color:var(--tx)}
+section{box-shadow:0 1px 2px rgba(18,48,58,.06)}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#bbb;--hi:#eee;--ok:#000;--ac:#1f1740}
+body{background:#fff}.np,.bar,p.sub,.x{display:none!important}
+.hd{background:none;color:#000;border-bottom:3px solid var(--ac);border-radius:0;padding:0 0 8px}.hd h1,.bn{color:#000}
+.pr{display:block;color:#444;margin:6px 0}section{border:none;padding:0;box-shadow:none}input{border:none;padding:0}
+table{min-width:0}.w{overflow:visible}#res td,#res th{font-size:11px;padding:4px}}
+#pin,#lic{background:radial-gradient(circle at 50% 0,#2d2266,#150f33)}
+#pin .lc,#lic .lc{border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.pc{text-align:center}.pc img{margin:0 auto 14px;height:60px}.pc h2{margin:0 0 6px;font-size:20px}.pc label{text-align:left;margin-bottom:12px}
+.pc .sub{margin:0 0 16px;font-size:14px}.pc .warn{margin:0 0 10px;text-align:left}
+input.pinf{text-align:center;font-size:22px;letter-spacing:.3em;padding:12px}
+.pw{width:100%;padding:12px;margin-top:2px;cursor:pointer;font-weight:600}
+.lnk{width:auto;background:none;border:0;color:var(--ac);text-decoration:underline;padding:10px 6px;margin-top:6px;cursor:pointer}
+.sh{display:flex;gap:6px;align-items:center;font-size:13px;margin:-4px 0 10px}.sh input{width:auto}
+[hidden]{display:none!important}
+#pin,#lic{--card:#1f1740;--tx:#efecfa;--mu:#a79fc9;--bd:#3a3063;--hi:#2a2058;color:var(--tx)}
+#pin .lc,#lic .lc{background:#1f1740;color:var(--tx)}
+#pin .pv{background:none;border:0;padding:0;margin:0;box-shadow:none}
+#pin .warn,#lic .warn{color:#ff9a90}
+#pin .pri,#lic .pri{background:#6d4ce5;color:#fff;border-color:#6d4ce5}
+#pin input.pinf,#lic textarea{background:#2a2058;color:#fff;border-color:#4a3d86}
+#pin .lnk{color:#b9a9ff}
+.pc img,#lic .lc img{background:none;padding:0}
+.rh{display:none}
+.rd{border:1px solid var(--bd);border-radius:8px;margin-bottom:12px;overflow:hidden}.rd div{display:flex;gap:10px;align-items:baseline;padding:7px 12px;border-top:1px solid var(--bd)}.rd div:first-child{border-top:0}
+.rd span{width:180px;flex:none;color:var(--mu)}.rd b{font-size:16px}#rd1{font-size:19px!important}
+.k div{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+#res td,#res th{min-width:72px}
+@media print{.hd{display:none!important}.rh{display:flex!important;align-items:center;gap:14px;border-bottom:3px solid var(--ac);padding-bottom:10px;margin-bottom:12px}
+.rh img{max-height:72px;max-width:200px;width:auto}.rn{font-weight:700;font-size:17px}.rt{font-size:22px;font-weight:700}
+.rd{border-color:#999}.rd div{border-color:#bbb}.rd span{color:#444}.k div{background:#f1f1f1}}
+@page{size:letter landscape;margin:12mm}
+@media print{#res td,#res th{min-width:0;padding:4px 5px;font-size:10.5px}#res th{white-space:normal;vertical-align:bottom}table{width:100%}main{padding:0;max-width:none}}
+.nt{color:var(--mu);font-size:13px;margin:0 0 10px}
+#vt{min-width:780px}#vt td,#vt th{text-align:right;padding:6px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}#vt th{white-space:normal;font-size:12px}
+#vt td:first-child,#vt th:first-child{text-align:left;white-space:normal}#vt tbody tr{border-top:1px solid var(--bd)}#vt tfoot td{font-weight:700;border-top:2px solid var(--ac)}
+#vt input{text-align:right;min-width:90px;max-width:130px}
+@media print{#vsec{break-inside:avoid}#vt{min-width:0}#vt td,#vt th{padding:4px 5px;font-size:10.5px}#vt input{font-size:10.5px;min-width:0;max-width:none;width:90px;text-align:right}.nt{color:#444}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f1740"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+</head><body>
+<div id="pin" class="np"><div class="lc pc">
+<img src="icons/logo-header.png" alt="SIGE - Soluciones Informáticas">
+
+<section class="pv" data-v="login"><h2>Ingresa tu PIN</h2><p class="sub">Escribe tu PIN o contraseña para continuar.</p>
+<form data-f="login"><label><input class="pinf" type="password" name="a" autocomplete="off" aria-label="PIN o contraseña"></label>
+<label class="sh"><input type="checkbox" data-show> Mostrar</label><p class="pe warn" hidden></p>
+<button class="pri pw" type="submit">Ingresar</button></form>
+<button type="button" class="lnk" data-go="recover">Olvidé mi PIN</button></section>
+
+<section class="pv" data-v="setup" hidden><h2>Crea tu PIN de acceso</h2><p class="sub">Elige un PIN de solo números (es lo más rápido) o una contraseña, de al menos 4 caracteres. Se pedirá cada vez que abras la aplicación.</p>
+<form data-f="setup"><label>Nuevo PIN o contraseña<input class="pinf" type="password" name="a" autocomplete="off"></label>
+<label>Repite el PIN o contraseña<input class="pinf" type="password" name="b" autocomplete="off"></label>
+<label class="sh"><input type="checkbox" data-show> Mostrar</label><p class="pe warn" hidden></p>
+<button class="pri pw" type="submit">Guardar y entrar</button></form></section>
+
+<section class="pv" data-v="recover" hidden><h2>Recuperar acceso</h2><p class="sub">Pide el código de recuperación a SIGE - Soluciones Informáticas y escríbelo aquí.</p>
+<form data-f="recover"><label>Código de recuperación<input class="pinf" type="password" name="a" autocomplete="off"></label>
+<label class="sh"><input type="checkbox" data-show> Mostrar</label><p class="pe warn" hidden></p>
+<button class="pri pw" type="submit">Verificar código</button></form>
+<button type="button" class="lnk" data-go="login">Volver</button></section>
+
+<section class="pv" data-v="reset" hidden><h2>Crea un nuevo PIN</h2><p class="sub">Código correcto. Elige tu nuevo PIN o contraseña. Tus hojas no se borran.</p>
+<form data-f="reset"><label>Nuevo PIN o contraseña<input class="pinf" type="password" name="a" autocomplete="off"></label>
+<label>Repite el PIN o contraseña<input class="pinf" type="password" name="b" autocomplete="off"></label>
+<label class="sh"><input type="checkbox" data-show> Mostrar</label><p class="pe warn" hidden></p>
+<button class="pri pw" type="submit">Guardar nuevo PIN</button></form>
+<button type="button" class="lnk" data-go="login">Cancelar</button></section>
+
+<section class="pv" data-v="change" hidden><h2>Cambiar PIN</h2><p class="sub">Escribe tu PIN actual y elige el nuevo.</p>
+<form data-f="change"><label>PIN actual<input class="pinf" type="password" name="c" autocomplete="off"></label>
+<label>Nuevo PIN o contraseña<input class="pinf" type="password" name="a" autocomplete="off"></label>
+<label>Repite el nuevo PIN<input class="pinf" type="password" name="b" autocomplete="off"></label>
+<label class="sh"><input type="checkbox" data-show> Mostrar</label><p class="pe warn" hidden></p>
+<button class="pri pw" type="submit">Cambiar PIN</button></form>
+<button type="button" class="lnk" data-go="close">Cancelar</button></section>
+</div></div>
+<div id="lic"><div class="lc"><img src="icons/logo-header.png" alt="SIGE"><h2>Activa tu licencia</h2><p id="lm">Verificando licencia…</p>
+<textarea id="lt" rows="4" placeholder="Pega aquí tu código de activación"></textarea>
+<div class="bar"><button class="pri" id="lb">Activar</button><button id="lk" hidden>Cerrar</button></div><p class="sub" id="lc2"></p></div></div>
+<div id="cf" class="np" hidden tabindex="-1"><div class="cfb" role="alertdialog" aria-modal="true"><p id="cft"></p><div class="bar" style="margin:0"><button class="pri" id="cfy">Aceptar</button><button id="cfn">Cancelar</button></div></div></div>
+<main>
+<header class="hd"><img src="icons/logo-header.png" alt="SIGE - Soluciones Informáticas"><div><div class="bn" id="bn"></div><h1>Hoja de costo de importación</h1></div><button id="lk2" class="np" title="Bloquear la aplicación">🔒 Bloquear</button></header><div class="rh"><img id="rl" alt="" hidden><div><div class="rn" id="rn"></div><div class="rt">Hoja de costo de importación</div></div></div>
+<p class="sub">Registra los costos de la mercadería y prorratéalos entre los productos. Todo se calcula al escribir.</p>
+
+<section class="np"><h2>Tu empresa (opcional, sale en el PDF y en la impresión)</h2><div class="g">
+<label>Nombre de la empresa<input data-k="brand" type="text" placeholder="Razón social"></label>
+<label>Logo (PNG, JPG o SVG)<input id="lgf" type="file" accept="image/*"></label></div>
+<div class="bar"><img id="lgp" alt="Logo de la empresa" hidden style="max-height:52px;max-width:200px;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:4px"><button id="lgx">Quitar logo</button></div></section>
+
+<section class="np"><h2>Datos generales</h2>
+<div class="g">
+<label>Referencia / N.º de embarque<input data-k="ref" type="text"></label>
+<label>Moneda extranjera<input data-k="fc" type="text"></label>
+<label>Moneda local<input data-k="lc" type="text"></label>
+<label>Tipo de cambio (1 extranjera = ? local)<input data-k="rate" type="number" step="any" inputmode="decimal"></label>
+</div></section>
+
+<section class="np"><h2>Productos importados</h2>
+<div class="w"><table><thead><tr><th>Descripción</th><th>Cantidad</th><th>Precio unit. FOB (extranjera)</th><th>Peso unit. (kg)</th><th>Volumen unit. (m³)</th><th></th></tr></thead><tbody id="pb"></tbody></table></div>
+<div class="bar"><button id="addP">Agregar producto</button></div></section>
+
+<section class="np"><h2>Costos de la importación</h2>
+<div class="w"><table><thead><tr><th>Concepto</th><th>Monto</th><th>Moneda</th><th>Prorratear por</th><th>Incluir</th><th></th></tr></thead><tbody id="cb"></tbody></table></div>
+<div class="bar"><button id="addC">Agregar costo</button></div>
+<p class="sub" style="margin:10px 0 0">Desmarca «Incluir» en los impuestos recuperables (por ejemplo, IVA crédito fiscal) para que no sumen al costo.</p></section>
+
+<section id="rsec"><h2>Resultado</h2>
+<div class="rd"><div><span>Referencia</span><b id="rd1"></b></div><div><span>Fecha</span><b id="rd2"></b></div><div><span>Tipo de cambio</span><b id="rd3"></b></div><div><span>Moneda de los importes</span><b id="rd4"></b></div></div>
+<div class="k" id="kp"></div>
+<div class="w"><table id="res"></table></div>
+<p class="warn" id="wr"></p>
+<div class="bar"><button class="pri" id="sv">Guardar en historial</button><button id="sn">Guardar como nueva</button><button id="pdf">Exportar PDF</button><button id="xl">Exportar Excel</button><button id="pr">Imprimir</button><button id="cp">Copiar</button><button id="bo">Plantilla Bolivia</button><button id="rs">Limpiar todo</button><span id="msg" style="align-self:center;color:var(--mu);font-size:13px"></span><span id="as" style="align-self:center;color:var(--ok);font-size:13px"></span></div></section>
+<section id="vsec"><h2>Precio de venta y margen de utilidad<small id="vcur" style="font-weight:400;color:var(--mu)"></small></h2>
+<p class="nt">Escribe el precio de venta y verás el margen, o escribe el margen y verás el precio. Margen de beneficio = (precio − costo) ÷ costo. Margen sobre venta = (precio − costo) ÷ precio.</p>
+<div class="k" id="vk"></div>
+<div class="w"><table id="vt"><thead><tr><th>Producto</th><th>Cant.</th><th>Costo unitario</th><th>Precio de venta</th><th>Margen de beneficio (% sobre costo)</th><th>Utilidad unitaria</th><th>Margen sobre venta (%)</th><th>Utilidad total</th></tr></thead><tbody id="vb"></tbody><tfoot id="vf"></tfoot></table></div></section>
+<section class="np" id="hist"><h2>Historial de hojas (se guarda automáticamente)</h2>
+<div class="bar" style="margin:0 0 8px"><input id="hq" type="search" placeholder="Buscar por referencia" style="max-width:320px"><button id="bk">Exportar respaldo</button><button id="ri">Importar respaldo</button><input id="rf" type="file" accept=".json,application/json" hidden></div><p class="sub" id="bn2" hidden></p>
+<div class="w"><table id="hy"><thead><tr><th>Guardada</th><th>Referencia</th><th>Productos</th><th>Costo total</th><th></th></tr></thead><tbody id="ht"></tbody></table></div>
+<p class="sub" id="he" hidden>Aún no hay hojas guardadas. Usa «Guardar en historial» en la sección Resultado.</p></section>
+<footer class="ft"><b>SIGE - Soluciones Informáticas</b><br>Un producto de Empresas Extensivas<br><a href="privacidad.html" class="np" style="color:inherit">Política de privacidad</a><br><span id="ls" class="np"></span> <a href="#" id="lcg" class="np" style="color:inherit" hidden>Ingresar código</a><br><a href="#" id="pch" class="np" style="color:inherit">Cambiar PIN</a><br><button id="inst" class="x np" hidden>Instalar aplicación en este equipo</button></footer>
+</main>
+<script>
+(()=>{const L=u=>new Promise((o,n)=>{const s=document.createElement('script');s.src=u;s.onload=o;s.onerror=n;document.head.appendChild(s)});
+const T=async a=>{for(const u of a){try{await L(u);return}catch(e){}}},C='https://cdnjs.cloudflare.com/ajax/libs/';
+(async()=>{await T(['lib/jspdf.umd.min.js',C+'jspdf/2.5.1/jspdf.umd.min.js']);await T(['lib/jspdf.plugin.autotable.min.js',C+'jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js']);await T(['lib/xlsx.full.min.js',C+'xlsx/0.18.5/xlsx.full.min.js'])})()})();
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const BASES={fob:'Valor FOB',qty:'Cantidad',peso:'Peso',vol:'Volumen',eq:'Partes iguales'};
+const DEMO=()=>({ref:'',fc:'USD',lc:'Local',rate:3.7,
+prods:[{n:'Producto A',q:100,p:10,w:0.5,v:0.01},{n:'Producto B',q:50,p:40,w:2,v:0.03}],
+costs:[{c:'Flete internacional',a:500,cur:'F',b:'peso',inc:1},{c:'Seguro',a:60,cur:'F',b:'fob',inc:1},{c:'Derechos de aduana',a:300,cur:'L',b:'fob',inc:1},{c:'Agente de aduanas',a:150,cur:'L',b:'eq',inc:1}]});
+let S=DEMO(),last='';
+try{const t=localStorage.getItem('hci');if(t)S=JSON.parse(t)}catch(e){}
+S.brand=S.brand||'';S.color=S.color||'#0e7c86';S.logo=S.logo||'';let LT=null,LN=null,TT={fob:0,ex:0,t:0},dirty=false;
+const save=()=>{try{localStorage.setItem('hci',JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const fmt=(n,d=2)=>{n=isFinite(n)?+n:0;const s=Math.abs(n).toFixed(d),[i,f]=s.split('.');return(n<0&&+s!==0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(d?','+f:'')};
+const fmtRate=r=>{r=+r||0;const dc=(String(r).split('.')[1]||'').length;return fmt(r,Math.min(4,Math.max(2,dc)))};
+const f=(a,i,k,t,v)=>`<input data-a="${a}" data-i="${i}" data-k="${k}" type="${t}" value="${esc(v)}"${t==='number'?' step="any" inputmode="decimal"':''}>`;
+function brand(){const f=new Date(S.fecha||Date.now()).toLocaleDateString('es');
+ $('#bn').textContent=S.brand||'';$('#rn').textContent=S.brand||'';
+ [$('#rl'),$('#lgp')].forEach(i=>{if(S.logo){i.src=S.logo;i.hidden=false}else{i.removeAttribute('src');i.hidden=true}});
+ $('#rd1').textContent=S.ref||'—';$('#rd2').textContent=f;$('#rd3').textContent='1 '+S.fc+' = '+fmtRate(S.rate)+' '+S.lc;$('#rd4').textContent=S.lc}
+function ed(){
+ document.querySelectorAll('[data-k]:not([data-a])').forEach(e=>e.value=S[e.dataset.k]);
+ $('#pb').innerHTML=S.prods.map((p,i)=>`<tr><td>${f('prods',i,'n','text',p.n)}</td><td>${f('prods',i,'q','number',p.q)}</td><td>${f('prods',i,'p','number',p.p)}</td><td>${f('prods',i,'w','number',p.w)}</td><td>${f('prods',i,'v','number',p.v)}</td><td><button class="x" data-del="prods" data-i="${i}" aria-label="Quitar">✕</button></td></tr>`).join('');
+ $('#cb').innerHTML=S.costs.map((c,i)=>`<tr><td>${f('costs',i,'c','text',c.c)}</td><td>${f('costs',i,'a','number',c.a)}</td>
+ <td><select data-a="costs" data-i="${i}" data-k="cur"><option value="F"${c.cur=='F'?' selected':''}>Extranjera</option><option value="L"${c.cur=='L'?' selected':''}>Local</option></select></td>
+ <td><select data-a="costs" data-i="${i}" data-k="b">${Object.entries(BASES).map(([k,v])=>`<option value="${k}"${c.b==k?' selected':''}>${v}</option>`).join('')}</select></td>
+ <td style="text-align:center"><input type="checkbox" style="width:auto" data-a="costs" data-i="${i}" data-k="inc"${c.inc?' checked':''}></td>
+ <td><button class="x" data-del="costs" data-i="${i}" aria-label="Quitar">✕</button></td></tr>`).join('');
+ vr();calc();
+}
+function calc(){
+ brand();
+ const P=S.prods,r=+S.rate||0,lc=S.lc||'Local';
+ const m=P.map(p=>({fob:p.q*p.p,qty:+p.q||0,peso:p.q*p.w,vol:p.q*p.v,eq:1}));
+ const tot={};for(const k in BASES)tot[k]=m.reduce((s,x)=>s+x[k],0);
+ const cs=S.costs.filter(c=>c.inc),bad=[];
+ const al=cs.map(c=>{const amt=(+c.a||0)*(c.cur=='F'?r:1);
+  if(!tot[c.b]){if(amt)bad.push(c.c||'Costo sin nombre');return m.map(()=>0)}
+  return m.map(x=>amt*x[c.b]/tot[c.b])});
+ const rows=P.map((p,i)=>{const fob=m[i].fob*r,ex=al.reduce((s,a)=>s+a[i],0),t=fob+ex;
+  return{n:p.n||'Sin nombre',q:+p.q||0,fob,al:al.map(a=>a[i]),ex,t,u:p.q?t/p.q:0,fa:fob?t/fob:0}});
+ const T=rows.reduce((s,x)=>({fob:s.fob+x.fob,ex:s.ex+x.ex,t:s.t+x.t,q:s.q+x.q}),{fob:0,ex:0,t:0,q:0});
+ $('#kp').innerHTML=[['Total FOB',T.fob],['Gastos prorrateados',T.ex],['Costo total en almacén',T.t]].map(([l,v])=>`<div><span>${l}</span><b>${fmt(v)}</b></div>`).join('')+`<div><span>Factor de importación</span><b>${fmt(T.fob?T.t/T.fob:0,4)}</b></div>`;
+ const hd=['Producto','Cant.','FOB',...cs.map(c=>c.c||'Costo'),'Costo total','Costo unitario','Factor'];
+ const body=rows.map(x=>[x.n,fmt(x.q,0),fmt(x.fob),...x.al.map(a=>fmt(a)),fmt(x.t),fmt(x.u,4),fmt(x.fa,4)]);
+ const ft=['Total',fmt(T.q,0),fmt(T.fob),...cs.map((c,ci)=>fmt(al[ci].reduce((s,v)=>s+v,0))),fmt(T.t),'',fmt(T.fob?T.t/T.fob:0,4)];
+ $('#res').innerHTML=`<thead><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${body.map(b=>`<tr>${b.map((v,j)=>`<td${j==b.length-2?' class="hl"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr>${ft.map(v=>`<td>${esc(v)}</td>`).join('')}</tr></tfoot>`;
+ $('#wr').textContent=bad.length?`No se pudo prorratear por falta de base (total en cero): ${bad.join(', ')}.`:'';
+ last=[hd,...body,ft].map(l=>l.join('\t')).join('\n');LT={hd,body,ft};TT=T;LN={hd,rows:rows.map(x=>[x.n,x.q,x.fob,...x.al,x.t,x.u,x.fa]),ft:['Total',T.q,T.fob,...cs.map((c,ci)=>al[ci].reduce((s,v)=>s+v,0)),T.t,'',T.fob?T.t/T.fob:0]};
+ sale(rows);
+}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(!d.k)return;
+ const v=t.type==='number'?(parseFloat(t.value)||0):t.type==='checkbox'?(t.checked?1:0):t.value;
+ if(d.a)S[d.a][d.i][d.k]=v;else S[d.k]=v;if(d.a==='prods'&&(d.k==='pv'||d.k==='mg'))S.prods[d.i].pm=d.k;dirty=true;calc();save();autoQ()});
+document.addEventListener('click',e=>{const d=e.target.dataset;
+ if(d.del){S[d.del].splice(+d.i,1);ed();save();dirty=true;autoQ()}});
+$('#addP').onclick=()=>{S.prods.push({n:'',q:0,p:0,w:0,v:0});ed();save()};
+$('#addC').onclick=()=>{S.costs.push({c:'',a:0,cur:'L',b:'fob',inc:1});ed();save()};
+$('#rs').onclick=()=>{if(!okDesc())return;S={brand:S.brand,color:S.color,logo:S.logo,ref:'',fc:'USD',lc:'Local',rate:1,prods:[{n:'',q:0,p:0,w:0,v:0}],costs:[{c:'',a:0,cur:'L',b:'fob',inc:1}]};ed();save();histR()};
+$('#cp').onclick=async()=>{let ok=false;
+ try{await navigator.clipboard.writeText(last);ok=true}catch(e){
+  try{const a=document.createElement('textarea');a.value=last;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e2){}}
+ $('#msg').textContent=ok?'Copiado. Pégalo en Excel.':'No se pudo copiar en este navegador.'};
+$('#bo').onclick=()=>{if(!okDesc())return;S={brand:S.brand,color:S.color,logo:S.logo,ref:'',fc:'USD',lc:'Bs',rate:6.96,prods:[{n:'',q:0,p:0,w:0,v:0}],costs:[
+{c:'Flete internacional',a:0,cur:'F',b:'peso',inc:1},{c:'Seguro',a:0,cur:'F',b:'fob',inc:1},{c:'Gravamen arancelario (GA)',a:0,cur:'L',b:'fob',inc:1},{c:'IVA importación (crédito fiscal)',a:0,cur:'L',b:'fob',inc:0},{c:'Agencia despachante de aduana',a:0,cur:'L',b:'fob',inc:1},{c:'Almacenaje / zona franca',a:0,cur:'L',b:'vol',inc:1},{c:'Transporte interno',a:0,cur:'L',b:'peso',inc:1},{c:'Gastos bancarios y otros',a:0,cur:'L',b:'fob',inc:1}]};ed();save();histR()};
+$('#lgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,300/im.width,150/im.height),c=document.createElement('canvas');c.width=Math.max(1,im.width*k);c.height=Math.max(1,im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.logo=c.toDataURL('image/png');brand();save()};im.onerror=()=>{$('#msg').textContent='No se pudo leer la imagen.'};im.src=r.result};r.readAsDataURL(f)};
+$('#lgx').onclick=()=>{S.logo='';$('#lgf').value='';brand();save()};
+$('#pr').onclick=()=>doPrint();
+const exportPdf=async()=>{
+ const J=window.jspdf&&window.jspdf.jsPDF,m=$('#msg');
+ if(!J){m.textContent='No se cargó el generador de PDF.';return}
+ try{
+  const rgb=[31,23,64],d=new J({orientation:'landscape',unit:'pt',format:'letter'});let x=40;
+  if(S.logo){try{const p=d.getImageProperties(S.logo),h=44,w=p.width*h/p.height;d.addImage(S.logo,'PNG',40,28,w,h);x+=w+14}catch(e){}}
+  d.setFontSize(15);d.setTextColor(rgb[0],rgb[1],rgb[2]);d.text(S.brand||'',x,44);
+  d.setFontSize(12);d.setTextColor(20);d.text('Hoja de costo de importación',x,64);
+  let y0=94;[['Referencia',S.ref||'-'],['Fecha',new Date(S.fecha||Date.now()).toLocaleDateString('es')],['Tipo de cambio','1 '+S.fc+' = '+fmtRate(S.rate)+' '+S.lc],['Moneda de los importes',S.lc]].forEach(([k,v],i)=>{d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(90);d.text(k,40,y0+i*17);d.setFont('helvetica','bold');d.setFontSize(i==0?13:11);d.setTextColor(20);d.text(String(v),190,y0+i*17)});d.setFont('helvetica','normal');d.setFontSize(10);
+  d.autoTable({startY:172,head:[LT.hd],body:LT.body,foot:[LT.ft],styles:{fontSize:8,halign:'right'},headStyles:{fillColor:rgb,halign:'right'},footStyles:{fillColor:[225,240,240],textColor:20},columnStyles:{0:{halign:'left'},[LT.hd.length-2]:{fontStyle:'bold'}},didParseCell:h=>{if(h.column.index==0)h.cell.styles.halign='left'},didDrawPage:()=>{d.setFontSize(7);d.setTextColor(120);d.text('Hoja de costo de importación  |  SIGE - Soluciones Informáticas  |  Un producto de Empresas Extensivas',40,d.internal.pageSize.getHeight()-20)}});
+  let y2=d.lastAutoTable.finalY+24;if(y2>d.internal.pageSize.getHeight()-130){d.addPage();y2=50}
+  d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(20);d.text('Precio de venta y margen de utilidad  (importes en '+S.lc+')',40,y2);d.setFont('helvetica','normal');
+  d.autoTable({startY:y2+8,head:[LV.hd],body:LV.body,foot:[LV.ft],styles:{fontSize:8,halign:'right'},headStyles:{fillColor:rgb,halign:'right'},footStyles:{fillColor:[225,240,240],textColor:20},columnStyles:{0:{halign:'left'}},didParseCell:h=>{if(h.column.index==0)h.cell.styles.halign='left'},didDrawPage:()=>{d.setFontSize(7);d.setTextColor(120);d.text('Hoja de costo de importación  |  SIGE - Soluciones Informáticas  |  Un producto de Empresas Extensivas',40,d.internal.pageSize.getHeight()-20)}});
+  d.setFontSize(7.5);d.setTextColor(90);d.text('Margen de beneficio = (precio - costo) / costo.   Margen sobre venta = (precio - costo) / precio.',40,d.lastAutoTable.finalY+14);
+  d.save('costo-importacion'+(S.ref?'-'+S.ref.replace(/[^\w-]/g,''):'')+'.pdf');m.textContent='PDF listo.';
+ }catch(e){m.textContent=e&&e.code=='declined'?'Descarga cancelada.':'No se pudo generar el PDF.'}};
+$('#pdf').onclick=exportPdf;
+const LIC={required:true,trialDays:7,contact:'Para obtener tu código escríbenos: [WhatsApp o correo de ventas]',pub:{"kty": "EC", "crv": "P-256", "x": "Z30F5lrZLLwsFIlXuPpcJJT7UA0Pm-uwYZVXWLx4T1M", "y": "HRkvDzMftRb45WIjngEGard7n0W9AtO4eA_k0sJNHTE"}};
+const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const isoD=d=>new Date(d).toLocaleDateString('es');
+async function verify(code,now){
+ try{const [a,b]=code.trim().replace(/^SIGE-/,'').split('.');
+  const k=await crypto.subtle.importKey('jwk',LIC.pub,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u(b),b64u(a)))return{ok:0,m:'Código no válido.'};
+  const p=JSON.parse(new TextDecoder().decode(b64u(a)));
+  if(p.p!=='HCI')return{ok:0,m:'Este código es de otro producto.'};
+  if(p.e&&new Date(p.e+'T23:59:59')<now)return{ok:0,m:'La licencia venció el '+isoD(p.e+'T12:00:00')+'. Solicita la renovación.'};
+  return{ok:1,p}
+ }catch(e){return{ok:0,m:'Código no válido.'}}}
+function licShow(msg,closable){const o=$('#lic'),lk=$('#lk');o.hidden=false;$('#lm').textContent=msg;$('#lc2').textContent=LIC.contact;lk.hidden=!closable;lk.onclick=()=>{o.hidden=true}}
+function licOk(p){$('#lic').hidden=true;$('#lcg').hidden=false;$('#ls').textContent='Licencia de '+p.c+(p.e?' · vence el '+isoD(p.e+'T12:00:00'):' · permanente')}
+async function gate(){
+ const o=$('#lic');if(!LIC.required){o.hidden=true;return}
+ const now=()=>Math.max(Date.now(),+lsG('hci_seen')||0),sec=!!(window.crypto&&crypto.subtle);lsS('hci_seen',now());
+ $('#lcg').onclick=e=>{e.preventDefault();licShow('Ingresa tu código de activación.',true)};
+ $('#lb').onclick=async()=>{const v=$('#lt').value.trim();if(!v)return;
+  if(!sec){$('#lm').textContent='Abre la app desde una dirección https para activarla.';return}
+  const r=await verify(v,now());if(r.ok){lsS('hci_lic',v);licOk(r.p)}else $('#lm').textContent=r.m};
+ let msg='';const saved=lsG('hci_lic');
+ if(saved&&sec){const r=await verify(saved,now());if(r.ok)return licOk(r.p);msg=r.m}
+ let st=+lsG('hci_trial');if(!st&&LIC.trialDays){st=now();lsS('hci_trial',st)}
+ const left=st?LIC.trialDays-Math.floor((now()-st)/864e5):0;
+ if(left>0&&!msg){o.hidden=true;$('#lcg').hidden=false;$('#ls').textContent='Prueba gratuita: quedan '+left+(left==1?' día':' días');return}
+ licShow(msg||'Tu prueba gratuita terminó. Ingresa tu código para seguir usando la app.')}
+document.addEventListener('focusin',e=>{const t=e.target;if(t.tagName==='INPUT'&&t.type==='number'){t._s=1;setTimeout(()=>{try{t.select()}catch(_){}},0)}});
+document.addEventListener('mouseup',e=>{const t=e.target;if(t._s){t._s=0;if(t.tagName==='INPUT'&&t.type==='number')e.preventDefault()}});
+document.addEventListener('focusout',e=>{e.target._s=0});
+const say=t=>{$('#msg').textContent=t};
+const okDesc=()=>{clearTimeout(aT);if(dirty&&hasData()){saveSheet(false,true);say('La hoja anterior quedó guardada en el historial.')}dirty=false;return true};
+const hLoad=()=>{try{return JSON.parse(lsG('hci_hist')||'[]')}catch(e){return[]}};
+const hSave=a=>lsS('hci_hist',JSON.stringify(a));
+function saveSheet(asNew,silent){const a=hLoad(),now=Date.now();
+ if(asNew||!S.id){S.id='h'+now.toString(36);S.fecha=now}
+ S.fecha=S.fecha||now;
+ const rec={id:S.id,name:(S.ref||'').trim()||'Hoja sin referencia',t:now,c:S.fecha,total:TT.t,fob:TT.fob,lc:S.lc,n:S.prods.length,data:JSON.parse(JSON.stringify({ref:S.ref,fc:S.fc,lc:S.lc,rate:S.rate,prods:S.prods,costs:S.costs}))};
+ const i=a.findIndex(x=>x.id===rec.id);if(i>=0)a[i]=rec;else a.push(rec);
+ hSave(a);save();dirty=false;brand();histR();
+ const ok=lsG('hci_hist')===JSON.stringify(a);if(silent)$('#as').textContent=ok?'Guardado automático '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'';else if(ok)say('Hoja guardada en el historial.');if(!ok)say('No se pudo guardar: el almacenamiento está lleno o bloqueado.')}
+function histR(){const q=($('#hq').value||'').toLowerCase(),all=hLoad(),a=all.filter(x=>x.name.toLowerCase().includes(q)).sort((p,r)=>r.t-p.t);
+ $('#he').hidden=!!all.length;bkNote();
+ $('#ht').innerHTML=a.map(x=>`<tr${x.id===S.id?' class="cur"':''}><td>${new Date(x.t).toLocaleString('es',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(x.name)}</td><td>${x.n}</td><td>${esc(x.lc)} ${fmt(x.total)}</td><td>${[['open','Abrir'],['pdf','PDF'],['xls','Excel'],['prt','Imprimir'],['del','Borrar']].map(([k,l])=>`<button class="x" data-h="${k}" data-id="${esc(x.id)}">${l}</button>`).join(' ')}</td></tr>`).join('')}
+function hOpen(id){const r=hLoad().find(x=>x.id===id);if(!r||!okDesc())return false;
+ S=Object.assign({brand:S.brand,color:S.color,logo:S.logo},JSON.parse(JSON.stringify(r.data)),{id:r.id,fecha:r.c});ed();save();dirty=false;histR();return true}
+function exportXlsx(){
+ if(!window.XLSX||!LN){say('El generador de Excel no está disponible. Revisa tu conexión a internet.');return}
+ const f=new Date(S.fecha||Date.now()).toLocaleDateString('es'),nc=LN.hd.length;
+ const top=[['Hoja de costo de importación'],['Empresa',S.brand||''],['Referencia',S.ref||''],['Fecha',f],['Moneda local',S.lc],['Moneda extranjera',S.fc],['Tipo de cambio (1 '+S.fc+' = ? '+S.lc+')',+S.rate||0],[]];
+ const aoa=[...top,LN.hd,...LN.rows,LN.ft],r0=top.length+1,w1=XLSX.utils.aoa_to_sheet(aoa);
+ for(let r=r0;r<aoa.length;r++)for(let c=1;c<nc;c++){const x=w1[XLSX.utils.encode_cell({r,c})];if(x&&x.t==='n')x.z=c==1?'#,##0':c>=nc-2?'#,##0.0000':'#,##0.00'}
+ w1['!cols']=[{wch:30},...Array(nc-1).fill({wch:16})];
+ const w2=XLSX.utils.aoa_to_sheet([['Descripción','Cantidad','Precio unit. FOB ('+S.fc+')','Peso unit. (kg)','Volumen unit. (m3)'],...S.prods.map(p=>[p.n,+p.q,+p.p,+p.w,+p.v])]);w2['!cols']=[{wch:30},{wch:12},{wch:20},{wch:14},{wch:16}];
+ const w3=XLSX.utils.aoa_to_sheet([['Concepto','Monto','Moneda','Prorratear por','Incluido en el costo'],...S.costs.map(c=>[c.c,+c.a,c.cur=='F'?S.fc:S.lc,BASES[c.b],c.inc?'Sí':'No'])]);w3['!cols']=[{wch:32},{wch:14},{wch:10},{wch:16},{wch:20}];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,w1,'Resultado');XLSX.utils.book_append_sheet(wb,w2,'Productos');const w4=XLSX.utils.aoa_to_sheet([LVn.hd,...LVn.rows,LVn.ft]);w4['!cols']=[{wch:30},{wch:10},{wch:16},{wch:16},{wch:24},{wch:16},{wch:20},{wch:16}];Object.keys(w4).forEach(k=>{if(k[0]!=='!'&&w4[k].t==='n')w4[k].z='#,##0.00'});XLSX.utils.book_append_sheet(wb,w3,'Costos');XLSX.utils.book_append_sheet(wb,w4,'Precio de venta');
+ try{XLSX.writeFile(wb,'costo-importacion'+(S.ref?'-'+S.ref.replace(/[^\w-]/g,''):'')+'.xlsx');say('Excel listo.')}catch(e){say('No se pudo generar el Excel.')}}
+$('#sv').onclick=()=>saveSheet(false);$('#sn').onclick=()=>saveSheet(true);$('#xl').onclick=exportXlsx;$('#hq').oninput=histR;
+$('#ht').onclick=async e=>{const b=e.target.closest('button[data-h]');if(!b)return;const id=b.dataset.id,k=b.dataset.h;
+ if(k==='del'){const r=hLoad().find(x=>x.id===id);if(await ask('¿Borrar la hoja «'+(r?r.name:'')+'» del historial? Esta acción no se puede deshacer.','Borrar')){hSave(hLoad().filter(x=>x.id!==id));if(S.id===id){clearTimeout(aT);dirty=false;delete S.id;save()}histR();say('Hoja borrada del historial.')}return}
+ if(!hOpen(id))return;
+ if(k==='open')$('#rsec').scrollIntoView({behavior:'smooth'});else if(k==='pdf')exportPdf();else if(k==='xls')exportXlsx();else if(k==='prt')setTimeout(doPrint,300)};
+let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;$('#inst').hidden=false});
+$('#inst').onclick=async()=>{if(!DIP)return;DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;$('#inst').hidden=true};
+addEventListener('appinstalled',()=>{$('#inst').hidden=true});
+let LV=null,LVn=null;
+const r2=v=>String(Math.round((v+Number.EPSILON)*100)/100);
+function vr(){$('#vb').innerHTML=S.prods.map((p,i)=>`<tr data-i="${i}"><td data-n></td><td data-q></td><td data-c></td><td>${f('prods',i,'pv','number',p.pv||0)}</td><td>${f('prods',i,'mg','number',p.mg||0)}</td><td data-ut></td><td data-ms></td><td data-ut2></td></tr>`).join('')}
+function sale(rows){
+ let cT=0,vT=0,Tq=0;const body=[],num=[];
+ rows.forEach((x,i)=>{const p=S.prods[i],c=x.u,q=x.q;let pv,mg;
+  if(p.pm==='pv'){pv=+p.pv||0;mg=c?(pv-c)/c*100:0}else{mg=+p.mg||0;pv=c*(1+mg/100)}
+  const ut=pv-c,ms=pv?ut/pv*100:0,uT=ut*q;cT+=c*q;vT+=pv*q;Tq+=q;
+  body.push([x.n,fmt(q,0),fmt(c),fmt(pv),fmt(mg)+' %',fmt(ut),fmt(ms)+' %',fmt(uT)]);num.push([x.n,q,c,pv,mg,ut,ms,uT]);
+  const r=document.querySelector('#vb tr[data-i="'+i+'"]');if(!r)return;
+  const set=(s,v)=>{const e=r.querySelector(s);if(e)e.textContent=v};
+  set('[data-n]',x.n);set('[data-q]',fmt(q,0));set('[data-c]',fmt(c));set('[data-ut]',fmt(ut));set('[data-ms]',fmt(ms)+' %');set('[data-ut2]',fmt(uT));
+  const ip=r.querySelector('[data-k="pv"]'),im=r.querySelector('[data-k="mg"]');
+  if(p.pm==='pv'){if(im)im.value=r2(mg)}else{if(ip)ip.value=r2(pv)}});
+ const gmc=cT?(vT-cT)/cT*100:0,gms=vT?(vT-cT)/vT*100:0,hd=['Producto','Cant.','Costo unitario','Precio de venta','Margen de beneficio (% s/costo)','Utilidad unitaria','Margen s/venta (%)','Utilidad total'];
+ LV={hd,body,ft:['Total',fmt(Tq,0),'','',fmt(gmc)+' %','',fmt(gms)+' %',fmt(vT-cT)]};LVn={hd,rows:num,ft:['Total',Tq,'','',gmc,'',gms,vT-cT]};
+ $('#vcur').textContent=' (importes en '+(S.lc||'')+')';
+ $('#vk').innerHTML=[['Costo total',fmt(cT)],['Venta total',fmt(vT)],['Utilidad total',fmt(vT-cT)],['Margen de beneficio global',fmt(gmc)+' %']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
+ $('#vf').innerHTML='<tr><td>Total</td><td>'+fmt(Tq,0)+'</td><td></td><td></td><td>'+fmt(gmc)+' %</td><td></td><td>'+fmt(gms)+' %</td><td>'+fmt(vT-cT)+'</td></tr>'}
+let aT=null;
+function ask(msg,okTxt){return new Promise(res=>{const o=$('#cf'),y=$('#cfy'),n=$('#cfn');$('#cft').textContent=msg;y.textContent=okTxt||'Aceptar';o.hidden=false;n.focus();
+ const done=v=>{o.hidden=true;y.onclick=n.onclick=o.onkeydown=null;res(v)};y.onclick=()=>done(true);n.onclick=()=>done(false);o.onkeydown=e=>{if(e.key==='Escape')done(false)}})}
+function doPrint(){try{window.print()}catch(e){say('No se pudo abrir la impresión. Prueba Exportar PDF.')}}
+const hasData=()=>S.prods.some(p=>(p.n||'').trim()||p.q>0||p.p>0)||S.costs.some(c=>c.a>0);
+function autoQ(){clearTimeout(aT);aT=setTimeout(()=>{if(hasData())saveSheet(false,true)},1200)}
+const flush=()=>{if(dirty&&hasData())saveSheet(false,true)};
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+async function saveBlob(n,b){const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=n;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function bkNote(){const n=hLoad().length,t=+lsG('hci_bk')||0,el=$('#bn2');if(!n){el.hidden=true;return}const d=Math.floor((Date.now()-t)/864e5);el.hidden=false;
+ el.textContent=t?(d>7?'Hace '+d+' días que no haces un respaldo. Pulsa «Exportar respaldo» para guardar una copia.':'Último respaldo: '+(d<1?'hoy':'hace '+d+(d==1?' día':' días'))+'.'):'Aún no has hecho un respaldo. Pulsa «Exportar respaldo» para guardar una copia de tus hojas.'}
+$('#bk').onclick=async()=>{const a=hLoad();if(!a.length){say('Aún no hay hojas para respaldar.');return}
+ try{await saveBlob('respaldo-hojas-importacion-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify({app:'hci',v:1,t:Date.now(),hojas:a})],{type:'application/json'}));lsS('hci_bk',Date.now());bkNote();say('Respaldo exportado ('+a.length+' hojas).')}catch(e){say('No se pudo exportar el respaldo.')}};
+$('#ri').onclick=()=>$('#rf').click();
+$('#rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());if(!Array.isArray(j.hojas))throw 0;const a=hLoad();let n=0;
+  j.hojas.forEach(r=>{if(!r||!r.id||!r.data)return;const i=a.findIndex(x=>x.id===r.id);if(i<0){a.push(r);n++}else if((r.t||0)>(a[i].t||0)){a[i]=r;n++}});
+  hSave(a);histR();say('Respaldo importado: '+n+' hojas nuevas o actualizadas.')}catch(_){say('El archivo no es un respaldo válido.')}};
+const PINCFG={minLen:4,recovery:'6274',maxTry:5,lockSec:30};
+let PM='login',RECOK=false;
+const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
+async function pHash(pin,salt){const e=new TextEncoder();
+ if(window.crypto&&crypto.subtle){try{const k=await crypto.subtle.importKey('raw',e.encode(pin),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(salt),iterations:100000},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){}}
+ let h=5381;for(const c of salt+pin)h=(h*33)^c.charCodeAt(0);return'f'+(h>>>0).toString(16)}
+const jget=k=>{try{return JSON.parse(lsG(k))}catch(e){return null}};
+const pinGet=()=>jget('hci_pin'),recGet=()=>jget('hci_rec'),failG=()=>jget('hci_fail')||{n:0,u:0};
+async function recEnsure(){const r=recGet(),s=(r&&r.s)||rnd();lsS('hci_rec',JSON.stringify({s,h:await pHash(PINCFG.recovery,s)}))}
+const pv=n=>document.querySelector('#pin [data-v="'+n+'"]');
+function pErr(m){const e=pv(PM).querySelector('.pe');e.textContent=m;e.hidden=false}
+function pinShow(mode){PM=mode;
+ document.querySelectorAll('#pin .pv').forEach(s=>{s.hidden=s.dataset.v!==mode;const f=s.querySelector('form');if(f)f.reset();s.querySelector('.pe').hidden=true;s.querySelectorAll('input.pinf').forEach(i=>i.type='password')});
+ const pg=pinGet(),a=pv(mode).querySelector('input[name="a"]');if(mode==='login')a.inputMode=(pg&&pg.num)?'numeric':'text';
+ const f=failG();if((mode==='login'||mode==='recover')&&Date.now()<f.u)pErr('Demasiados intentos. Espera '+Math.ceil((f.u-Date.now())/1000)+' segundos.');
+ $('#pin').hidden=false;setTimeout(()=>pv(mode).querySelector('input').focus(),50)}
+function unlock(){$('#pin').hidden=true;RECOK=false;document.querySelectorAll('#pin form').forEach(f=>f.reset())}
+async function pinSubmit(mode,a,b,c){
+ if(mode==='login'||mode==='recover'){
+  const f=failG();if(Date.now()<f.u)return pErr('Demasiados intentos. Espera '+Math.ceil((f.u-Date.now())/1000)+' segundos.');
+  let ok;if(mode==='login'){const p=pinGet();ok=!!p&&await pHash(a,p.s)===p.h}else{const r=recGet();ok=!!r&&await pHash(a,r.s)===r.h}
+  if(ok){lsS('hci_fail','{"n":0,"u":0}');if(mode==='login')return unlock();RECOK=true;return pinShow('reset')}
+  f.n++;if(f.n>=PINCFG.maxTry){f.u=Date.now()+PINCFG.lockSec*1000;f.n=0}lsS('hci_fail',JSON.stringify(f));
+  return pErr(f.u>Date.now()?'Demasiados intentos. Espera '+PINCFG.lockSec+' segundos.':(mode==='login'?'PIN incorrecto. Inténtalo de nuevo.':'Código incorrecto.'))}
+ if(mode==='change'){const p=pinGet();if(!(p&&await pHash(c,p.s)===p.h))return pErr('El PIN actual no es correcto.')}
+ if(mode==='reset'&&!RECOK)return pinShow('login');
+ if(a.length<PINCFG.minLen)return pErr('Usa al menos '+PINCFG.minLen+' caracteres.');
+ if(a!==b)return pErr('Los dos PIN no coinciden.');
+ if(a===PINCFG.recovery)return pErr('Ese PIN no está permitido. Elige otro.');
+ const s=rnd();lsS('hci_pin',JSON.stringify({s,h:await pHash(a,s),num:/^\d+$/.test(a)}));
+ if(!pinGet())return pErr('No se pudo guardar el PIN: el almacenamiento está bloqueado.');
+ unlock();if(mode==='change')say('PIN cambiado.');else if(mode==='reset')say('PIN restablecido.')}
+document.querySelectorAll('#pin form').forEach(f=>f.onsubmit=ev=>{ev.preventDefault();const g=n=>f.elements[n]?f.elements[n].value:'';return pinSubmit(f.dataset.f,g('a'),g('b'),g('c'))});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.show!==undefined)e.target.closest('.pv').querySelectorAll('input.pinf').forEach(i=>i.type=e.target.checked?'text':'password')});
+document.addEventListener('click',e=>{const g=e.target.closest('#pin [data-go]');if(!g)return;const v=g.dataset.go;if(v==='close')$('#pin').hidden=true;else pinShow(v)});
+$('#pch').onclick=e=>{e.preventDefault();pinShow('change')};
+$('#lk2').onclick=()=>{clearTimeout(aT);flush();pinShow(pinGet()?'login':'setup')};
+async function pinGate(){await recEnsure();pinShow(pinGet()?'login':'setup')}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ed();histR();gate();pinGate();
+</script></body></html>

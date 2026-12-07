@@ -1,0 +1,57 @@
+{
+  "name": "sige-costo-importacion",
+  "productName": "Costo de Importación SIGE",
+  "version": "1.0.0",
+  "description": "Hoja de costo de importación con prorrateo - SIGE Soluciones Informáticas",
+  "author": "SIGE - Soluciones Informáticas",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "vendor": "node scripts/vendor.js",
+    "start": "npm run vendor && electron .",
+    "dist": "npm run vendor && electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "jspdf": "2.5.1",
+    "jspdf-autotable": "3.5.31",
+    "xlsx": "0.18.5"
+  },
+  "build": {
+    "appId": "com.sige.costoimportacion",
+    "productName": "Costo de Importación SIGE",
+    "copyright": "SIGE - Soluciones Informáticas",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "artifactName": "SIGE-Costo-Importacion-Setup-${version}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Costo de Importación SIGE",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "3082"
+    }
+  }
+}
